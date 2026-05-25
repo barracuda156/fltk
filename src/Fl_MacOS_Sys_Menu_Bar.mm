@@ -231,10 +231,9 @@ const char *Fl_Mac_App_Menu::quit = "Quit %@";
                                          keyEquivalent:@""];
   if (mitem->labelfont() & FL_BOLD) {
     NSFont *boldFont = [NSFont boldSystemFontOfSize:[NSFont systemFontSize]];
+    NSDictionary *attrib = [NSDictionary dictionaryWithObject:boldFont forKey:NSFontAttributeName];
     NSAttributedString *attributed =
-    [ [ [NSAttributedString alloc] initWithString:title
-                                       attributes:@{ NSFontAttributeName: boldFont }]
-      autorelease];
+    [ [ [NSAttributedString alloc] initWithString:title attributes:attrib] autorelease];
     item.attributedTitle = attributed;
   }
   // >= 0 if mitem is in the menu items of fl_sys_menu_bar, -1 if not
@@ -379,10 +378,9 @@ static void createSubMenu( NSMenu *mh, pFl_Menu_Item &mm,  const Fl_Menu_Item *m
     menuItem = [mh itemAtIndex:cnt];
     if (mitem->labelfont() & FL_BOLD) {
       NSFont *boldFont = [NSFont boldSystemFontOfSize:[NSFont systemFontSize]];
+      NSDictionary *attrib = [NSDictionary dictionaryWithObject:boldFont forKey:NSFontAttributeName];
       NSAttributedString *attributed =
-      [ [ [NSAttributedString alloc] initWithString:title
-                                         attributes:@{ NSFontAttributeName: boldFont }]
-        autorelease];
+      [ [ [NSAttributedString alloc] initWithString:title attributes:attrib] autorelease];
       menuItem.attributedTitle = attributed;
     }
     [menuItem setSubmenu:submenu];
